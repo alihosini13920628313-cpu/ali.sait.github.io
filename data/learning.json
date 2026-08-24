@@ -1,0 +1,10 @@
+[
+  { "key": "programming", "label": { "fa": "برنامه‌نویسی", "en": "Programming" }, "icon": "code", "status": "done", "note": { "fa": "", "en": "" } },
+  { "key": "python", "label": { "fa": "پایتون", "en": "Python" }, "icon": "cpu", "status": "done", "note": { "fa": "", "en": "" } },
+  { "key": "web", "label": { "fa": "توسعه وب", "en": "Web Development" }, "icon": "globe", "status": "current", "note": { "fa": "", "en": "" } },
+  { "key": "data-science", "label": { "fa": "علم داده", "en": "Data Science" }, "icon": "database", "status": "current", "note": { "fa": "", "en": "" } },
+  { "key": "machine-learning", "label": { "fa": "یادگیری ماشین", "en": "Machine Learning" }, "icon": "chart", "status": "current", "note": { "fa": "", "en": "" } },
+  { "key": "ai", "label": { "fa": "هوش مصنوعی", "en": "Artificial Intelligence" }, "icon": "sparkles", "status": "next", "note": { "fa": "", "en": "" } },
+  { "key": "cybersecurity", "label": { "fa": "امنیت سایبری", "en": "Cybersecurity" }, "icon": "shield", "status": "next", "note": { "fa": "", "en": "" } },
+  { "key": "research", "label": { "fa": "پژوهش", "en": "Research" }, "icon": "flask", "status": "next", "note": { "fa": "", "en": "" } }
+]

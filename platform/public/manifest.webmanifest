@@ -1,0 +1,23 @@
+{
+  "name": "کاوش — پلتفرم پژوهش و نوآوری",
+  "short_name": "کاوش",
+  "description": "پلتفرم شخصی پژوهش، پروژه‌ها، مقالات و ابزارهای هوش مصنوعی",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b14",
+  "theme_color": "#6366f1",
+  "lang": "fa",
+  "dir": "rtl",
+  "categories": ["education", "productivity", "science"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "جست‌وجو", "url": "/search" },
+    { "name": "دستیار هوشمند", "url": "/assistant" },
+    { "name": "پنل کاربری", "url": "/dashboard" }
+  ]
+}

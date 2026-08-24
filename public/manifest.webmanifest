@@ -1,0 +1,15 @@
+{
+  "name": "Ali Hosseini — Personal Research & Innovation Platform",
+  "short_name": "Ali Hosseini",
+  "description": "Exploring AI, Machine Learning, Software Engineering and Cybersecurity through real projects and research.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#6366f1",
+  "categories": ["education", "science", "productivity"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

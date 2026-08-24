@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080b14"/><stop offset="1" stop-color="#141a2e"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#263049" stroke-width="1" opacity=".6">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M150 0V630M300 0V630M450 0V630M600 0V630M750 0V630M900 0V630M1050 0V630"/>
+  </g>
+  <circle cx="1010" cy="140" r="180" fill="#6366f1" opacity=".18"/>
+  <circle cx="170" cy="520" r="150" fill="#06b6d4" opacity=".14"/>
+  <rect x="88" y="150" width="86" height="86" rx="22" fill="url(#ac)"/>
+  <text x="131" y="208" font-family="Segoe UI,Tahoma,sans-serif" font-size="38" font-weight="bold" fill="#0b1020" text-anchor="middle">AH</text>
+  <text x="90" y="320" font-family="Segoe UI,Tahoma,sans-serif" font-size="76" font-weight="bold" fill="#e9eef7">Ali Hosseini</text>
+  <text x="90" y="380" font-family="Segoe UI,Tahoma,sans-serif" font-size="31" fill="url(#ac)">Student • AI/ML Enthusiast • Developer • Researcher</text>
+  <text x="90" y="440" font-family="Segoe UI,Tahoma,sans-serif" font-size="25" fill="#9ca8be">Personal Research &amp; Innovation Platform</text>
+  <text x="90" y="500" font-family="Segoe UI,Tahoma,sans-serif" font-size="22" fill="#6c788e">AI · Machine Learning · Web Development · Cybersecurity · Data Science</text>
+</svg>

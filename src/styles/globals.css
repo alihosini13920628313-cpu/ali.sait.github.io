@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════ KAVOSH DESIGN SYSTEM ════════════════════════
+   Tokens → Primitives → Components. Everything else consumes these.      */
+
+@layer base {
+  :root,
+  [data-theme='light'] {
+    --bg: 249 250 252;
+    --surface: 255 255 255;
+    --elevated: 255 255 255;
+    --line: 226 232 240;
+    --fg: 15 23 42;
+    --muted: 71 85 105;
+    --subtle: 148 163 184;
+    --brand-50: 238 242 255;
+    --brand-100: 224 231 255;
+    --brand-200: 199 210 254;
+    --brand-400: 129 140 248;
+    --brand-500: 99 102 241;
+    --brand-600: 79 70 229;
+    --brand-700: 67 56 202;
+    --accent: 6 182 212;
+    --success: 16 185 129;
+    --warning: 245 158 11;
+    --danger: 239 68 68;
+    --ring: 99 102 241;
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    --bg: 8 11 20;
+    --surface: 15 20 33;
+    --elevated: 22 28 44;
+    --line: 38 46 66;
+    --fg: 233 238 247;
+    --muted: 156 168 190;
+    --subtle: 108 120 142;
+    --brand-50: 30 30 70;
+    --brand-100: 40 42 90;
+    --brand-200: 66 70 130;
+    --brand-400: 129 140 248;
+    --brand-500: 110 116 255;
+    --brand-600: 129 140 248;
+    --brand-700: 165 180 252;
+    --accent: 34 211 238;
+    --success: 52 211 153;
+    --warning: 251 191 36;
+    --danger: 248 113 113;
+    --ring: 129 140 248;
+    color-scheme: dark;
+  }
+
+  /* Self-hosted font (no external CDN → works offline & inside sandboxed previews) */
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: local('Vazirmatn'), local('Vazir'), local('Tahoma');
+    font-display: swap;
+  }
+
+  * { border-color: rgb(var(--line)); }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-feature-settings: 'ss01', 'cv01';
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+
+  ::selection { background: rgb(var(--brand-500) / 0.28); }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 99px; border: 2px solid rgb(var(--bg)); }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--subtle)); }
+
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+}
+
+@layer components {
+  /* ── Layout ─────────────────────────────────────────────── */
+  .container-page { @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-12 sm:py-16; }
+  .section-tight { @apply py-8 sm:py-10; }
+
+  /* ── Surfaces ───────────────────────────────────────────── */
+  .card {
+    @apply rounded-lg border border-line bg-surface transition-all duration-200;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+  .card-hover { @apply hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-md; }
+  .glass {
+    background: rgb(var(--surface) / 0.72);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .panel { @apply rounded-lg border border-line bg-elevated p-5; }
+
+  /* ── Buttons ────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-semibold
+           transition-all duration-150 select-none whitespace-nowrap
+           disabled:pointer-events-none disabled:opacity-50 active:scale-[.985];
+  }
+  .btn-primary {
+    @apply btn text-white;
+    background-image: linear-gradient(135deg, rgb(var(--brand-600)), rgb(var(--brand-500)));
+    box-shadow: 0 6px 20px -8px rgb(var(--brand-500) / 0.9);
+  }
+  .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 10px 28px -10px rgb(var(--brand-500)); }
+  .btn-secondary { @apply btn border border-line bg-surface text-fg hover:border-brand-400 hover:bg-brand-50/60; }
+  .btn-ghost { @apply btn text-muted hover:bg-line/40 hover:text-fg; }
+  .btn-danger { @apply btn bg-danger text-white hover:brightness-110; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-xs; }
+  .btn-lg { @apply px-6 py-3.5 text-base rounded-md; }
+  .icon-btn { @apply inline-flex h-9 w-9 items-center justify-center rounded-sm text-muted transition-colors hover:bg-line/40 hover:text-fg; }
+
+  /* ── Forms ──────────────────────────────────────────────── */
+  .label { @apply mb-1.5 block text-sm font-medium text-fg; }
+  .input {
+    @apply w-full rounded-sm border border-line bg-surface px-3.5 py-2.5 text-sm text-fg
+           placeholder:text-subtle transition-colors
+           focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/12;
+  }
+  .textarea { @apply input min-h-[120px] resize-y leading-7; }
+  .select { @apply input cursor-pointer appearance-none bg-no-repeat pe-9; }
+  .checkbox { @apply h-4 w-4 rounded-[4px] border-line text-brand-600 focus:ring-brand-500/30; }
+  .hint { @apply mt-1.5 text-xs text-muted; }
+  .error-text { @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-danger; }
+
+  /* ── Badges & chips ─────────────────────────────────────── */
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none; }
+  .badge-brand { @apply badge bg-brand-500/12 text-brand-600; }
+  .badge-muted { @apply badge bg-line/60 text-muted; }
+  .badge-success { @apply badge bg-success/12 text-success; }
+  .badge-warning { @apply badge bg-warning/14 text-warning; }
+  .badge-danger { @apply badge bg-danger/12 text-danger; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5
+           text-xs font-medium text-muted transition-colors hover:border-brand-400 hover:text-brand-600;
+  }
+  .chip-active { @apply border-brand-500 bg-brand-500/10 text-brand-600; }
+
+  /* ── Feedback ───────────────────────────────────────────── */
+  .skeleton { @apply relative overflow-hidden rounded-sm bg-line/60; }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.6), transparent);
+  }
+  .empty-state { @apply flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-line px-6 py-14 text-center; }
+  .divider { @apply h-px w-full bg-line; }
+
+  /* ── Typography helpers ─────────────────────────────────── */
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-brand-600; }
+  .lead { @apply text-base leading-8 text-muted sm:text-lg; }
+  .gradient-text {
+    background: linear-gradient(115deg, rgb(var(--brand-600)), rgb(var(--accent)));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .link { @apply text-brand-600 underline-offset-4 hover:underline; }
+
+  /* ── Reading view (markdown) ────────────────────────────── */
+  .prose-kavosh { @apply text-[1.02rem] leading-[2.1] text-fg; }
+  .prose-kavosh .md-p { @apply my-5 text-muted; }
+  .prose-kavosh .md-h { @apply mt-10 mb-4 scroll-mt-24 font-bold text-fg; }
+  .prose-kavosh .md-h1 { @apply text-3xl; }
+  .prose-kavosh .md-h2 { @apply text-2xl border-b border-line pb-2; }
+  .prose-kavosh .md-h3 { @apply text-xl; }
+  .prose-kavosh .md-anchor { @apply ms-2 text-sm text-subtle opacity-0 transition-opacity; }
+  .prose-kavosh .md-h:hover .md-anchor { @apply opacity-100; }
+  .prose-kavosh .md-list { @apply my-5 space-y-2 ps-6 text-muted; }
+  .prose-kavosh ul.md-list { @apply list-disc; }
+  .prose-kavosh ol.md-list { @apply list-decimal; }
+  .prose-kavosh .md-quote { @apply my-6 rounded-sm border-s-4 border-brand-500 bg-brand-500/6 px-5 py-4 text-muted italic; }
+  .prose-kavosh .md-code { @apply rounded-[5px] bg-line/70 px-1.5 py-0.5 font-mono text-[0.85em] text-brand-600; }
+  .prose-kavosh .md-pre { @apply my-6 overflow-hidden rounded-md border border-line bg-elevated; direction: ltr; }
+  .prose-kavosh .md-pre figcaption { @apply border-b border-line bg-line/30 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-subtle; }
+  .prose-kavosh .md-pre pre { @apply overflow-x-auto p-4 text-[13px] leading-6; }
+  .prose-kavosh .md-pre code { @apply font-mono text-fg; }
+  .prose-kavosh .md-table-wrap { @apply my-6 overflow-x-auto rounded-md border border-line; }
+  .prose-kavosh .md-table { @apply w-full text-sm; }
+  .prose-kavosh .md-table th { @apply bg-line/40 px-4 py-2.5 text-start font-semibold; }
+  .prose-kavosh .md-table td { @apply border-t border-line px-4 py-2.5 text-muted; }
+  .prose-kavosh .md-img { @apply my-6 w-full rounded-md border border-line; }
+  .prose-kavosh .md-hr { @apply my-10 border-0 border-t border-line; }
+  .prose-kavosh a { @apply text-brand-600 underline-offset-4 hover:underline; }
+  .prose-kavosh .md-math { @apply mx-1 rounded bg-accent/10 px-2 py-0.5 font-mono text-[0.9em] text-accent; direction: ltr; display: inline-block; }
+
+  /* ── Grid backdrop for hero ─────────────────────────────── */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, rgb(var(--line) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--line) / 0.55) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .aurora {
+    background:
+      radial-gradient(60% 50% at 15% 0%, rgb(var(--brand-500) / 0.20), transparent 60%),
+      radial-gradient(50% 45% at 85% 10%, rgb(var(--accent) / 0.16), transparent 60%);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .animate-in { @apply animate-fade-up; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  /* Logical-property helpers so RTL/LTR flip automatically */
+  .flip-x { transform: scaleX(var(--flip, 1)); }
+  [dir='rtl'] .flip-x { --flip: -1; }
+}

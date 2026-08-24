@@ -1,0 +1,50 @@
+{
+  "owner": {
+    "name": { "fa": "علی حسینی", "en": "Ali Hosseini" },
+    "title": {
+      "fa": "دانش‌آموز · علاقه‌مند به هوش مصنوعی و یادگیری ماشین · توسعه‌دهنده و پژوهشگر",
+      "en": "Student • AI/ML Enthusiast • Developer • Researcher"
+    },
+    "intro": {
+      "fa": "کاوش در هوش مصنوعی، یادگیری ماشین، مهندسی نرم‌افزار و امنیت سایبری، و ساخت پروژه‌های واقعی از راه آزمایش و پژوهش.",
+      "en": "Exploring Artificial Intelligence, Machine Learning, Software Engineering, Cybersecurity and building real-world projects through experimentation and research."
+    },
+    "status": { "fa": "دانش‌آموز / توسعه‌دهنده و پژوهشگر مستقل", "en": "Student / Independent Developer & Researcher" },
+    "location": { "fa": "ایران", "en": "Iran" },
+    "languages": { "fa": ["فارسی", "انگلیسی"], "en": ["Persian", "English"] },
+    "email": "",
+    "github": "https://github.com/alihosini13920628313-cpu",
+    "linkedin": "",
+    "scholar": "",
+    "x": ""
+  },
+  "brand": { "fa": "علی حسینی", "en": "Ali Hosseini", "short": "AH" },
+  "siteUrl": "https://alihosini13920628313-cpu.github.io",
+  "focus": [
+    "Artificial Intelligence", "Machine Learning", "Programming", "Software Engineering",
+    "Web Development", "Cybersecurity", "Data Science", "Computer Science", "Research", "UI/UX"
+  ],
+  "skills": [
+    { "name": "Python", "level": 82 },
+    { "name": "Machine Learning", "level": 74 },
+    { "name": "Web Development", "level": 78 },
+    { "name": "JavaScript / TypeScript", "level": 70 },
+    { "name": "Deep Learning", "level": 62 },
+    { "name": "Data Science", "level": 66 },
+    { "name": "Cybersecurity", "level": 58 },
+    { "name": "Git & Linux", "level": 72 }
+  ],
+  "stack": ["Python", "PyTorch", "scikit-learn", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "SQL", "Git", "Linux"],
+  "goals": {
+    "fa": [
+      "یادگیری عمیق‌تر هوش مصنوعی و ساخت پروژه‌های واقعی با آن.",
+      "مستندسازی و انتشار آزاد هر چیزی که یاد می‌گیرم.",
+      "رشد گام‌به‌گام در مسیر مهندسی نرم‌افزار و پژوهش."
+    ],
+    "en": [
+      "Go deeper into artificial intelligence and build real projects with it.",
+      "Document and openly publish everything I learn.",
+      "Grow step by step in software engineering and research."
+    ]
+  }
+}
